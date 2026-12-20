@@ -1,0 +1,32 @@
+{
+  "vision": {
+    "status": "REVIEW",
+    "people": 50,
+    "duplicate_people": 0,
+    "expected": 50,
+    "observed": 0,
+    "late": 0,
+    "invalid": 0,
+    "assignments": 250,
+    "predictions": 50,
+    "scores": 10,
+    "synthetic_aliases_blocked": 15,
+    "synthetic_late_blocked": 1,
+    "synthetic_missing_review": 1
+  },
+  "fusion": {
+    "status": "REVIEW",
+    "people": 210,
+    "duplicate_people": 0,
+    "expected": 630,
+    "observed": 0,
+    "late": 0,
+    "invalid": 0,
+    "assignments": 1050,
+    "predictions": 210,
+    "scores": 25,
+    "synthetic_aliases_blocked": 5,
+    "synthetic_late_blocked": 3,
+    "synthetic_missing_review": 3
+  }
+}

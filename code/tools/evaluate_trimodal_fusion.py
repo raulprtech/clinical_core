@@ -17,6 +17,13 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 
+if __package__:
+    from .cc_al13 import check_split, verify_run
+    from .cc_al14 import preflight
+else:
+    from cc_al13 import check_split, verify_run
+    from cc_al14 import preflight
+
 import numpy as np
 import pandas as pd
 from lifelines import CoxPHFitter
@@ -220,6 +227,10 @@ def select_spec_and_oof(
 ) -> tuple[ModelSpec, np.ndarray, float]:
     splitter = StratifiedKFold(n_splits=n_folds, shuffle=True, random_state=seed)
     splits = list(splitter.split(np.zeros(len(event)), event))
+    for inner_train, inner_validation in splits:
+        check_split(range(len(event)), inner_train, inner_validation)
+    if sorted(int(k) for _, fold in splits for k in fold) != list(range(len(event))):
+        raise ValueError("Invalid inner validation coverage")
     candidates = []
     errors = []
     for spec in candidate_specs(kind, pca_dims, penalties):
@@ -296,6 +307,8 @@ def main() -> int:
         "--penalizers", nargs="+", type=float, default=[0.01, 0.1, 1.0, 10.0]
     )
     parser.add_argument("--weight-step", type=float, default=0.1)
+    parser.add_argument("--audit-manifest", type=Path,
+                        help="Require complete identity and timing evidence before fitting")
     args = parser.parse_args()
 
     features = load_indexed_csv(args.features, {"case_id"}).astype(np.float64)
@@ -325,6 +338,9 @@ def main() -> int:
         "vision": vision.loc[ids].to_numpy(dtype=np.float64),
     }
 
+    if args.audit_manifest is not None:
+        preflight(ids, "fusion", args.audit_manifest)
+
     args.output_dir.mkdir(parents=True, exist_ok=True)
     cohort.reset_index().to_csv(args.output_dir / "cohort_common.csv", index=False)
     split_rows = []
@@ -336,6 +352,7 @@ def main() -> int:
         train_idx, heldout_idx = train_test_split(
             all_idx, test_size=0.20, stratify=event, random_state=int(seed)
         )
+        check_split(ids, train_idx, heldout_idx)
         split_rows.extend(
             {
                 "seed": int(seed), "case_id": ids[idx],
@@ -422,6 +439,7 @@ def main() -> int:
     per_seed.to_csv(args.output_dir / "per_seed_metrics.csv", index=False)
     predictions.to_csv(args.output_dir / "heldout_predictions.csv", index=False)
     splits.to_csv(args.output_dir / "splits.csv", index=False)
+    verify_run(args.output_dir, "fusion", args.seeds)
 
     result_names = ["tabular", "text", "vision", "late_equal", "late_tuned_simplex"]
     summary_results = {}

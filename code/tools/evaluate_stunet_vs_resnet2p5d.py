@@ -17,6 +17,13 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
+if __package__:
+    from .cc_al13 import check_split, verify_run
+    from .cc_al14 import preflight
+else:
+    from cc_al13 import check_split, verify_run
+    from cc_al14 import preflight
+
 import numpy as np
 import pandas as pd
 import torch
@@ -161,6 +168,8 @@ def main() -> int:
     parser.add_argument("--lr", type=float, default=1e-3)
     parser.add_argument("--weight-decay", type=float, default=1e-3)
     parser.add_argument("--bootstrap-iterations", type=int, default=5000)
+    parser.add_argument("--audit-manifest", type=Path,
+                        help="Require complete identity and timing evidence before fitting")
     args = parser.parse_args()
 
     if not 0 < args.holdout_fraction < 1:
@@ -195,6 +204,9 @@ def main() -> int:
         "resnet18_2p5d_imagenet_frozen": resnet.loc[common_ids].to_numpy(dtype=np.float32),
     }
 
+    if args.audit_manifest is not None:
+        preflight(common_ids, "vision", args.audit_manifest)
+
     args.output_dir.mkdir(parents=True, exist_ok=True)
     cohort_out = cohort.reset_index()
     cohort_out["in_stunet"] = True
@@ -224,6 +236,7 @@ def main() -> int:
             **{int(idx): "validation" for idx in validation_idx},
             **{int(idx): "heldout" for idx in heldout_idx},
         }
+        check_split(common_ids, train_idx, heldout_idx, validation_idx)
         split_rows.extend(
             {
                 "seed": int(seed),
@@ -323,6 +336,7 @@ def main() -> int:
     splits.to_csv(args.output_dir / "splits.csv", index=False)
     predictions.to_csv(args.output_dir / "heldout_predictions.csv", index=False)
     per_seed.to_csv(args.output_dir / "per_seed_metrics.csv", index=False)
+    verify_run(args.output_dir, "vision", args.seeds)
 
     delta = per_seed["delta_stunet_minus_resnet"]
     summary = {
