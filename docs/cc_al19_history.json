@@ -1,0 +1,8 @@
+{
+  "repo": "raulprtech/clinical_core",
+  "ref": "78e9f3f1b571cdb7964023e80689c6f3deec6a33",
+  "dirs": [
+    "results_vision/stunet_vs_resnet18_2p5d_preliminary_50",
+    "results_fusion/trimodal_risk_fusion_resnet_diagnostic_210"
+  ]
+}
