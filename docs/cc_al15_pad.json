@@ -1,0 +1,25 @@
+{
+  "status": "REVIEW",
+  "counts": {
+    "test": 329,
+    "train": 1640,
+    "val": 329
+  },
+  "excluded": 0,
+  "unknown_patient": 0,
+  "neither": 0,
+  "unique": {
+    "patient": 1373,
+    "lesion": 1641,
+    "patient_lesion": 1891,
+    "image": 2298
+  },
+  "overlaps": {
+    "patient": 0,
+    "lesion": 125,
+    "patient_lesion": 0,
+    "image": 0
+  },
+  "lesions_multiple_owners": 250,
+  "sha256": "f7239313390571a12aae243258be5ca9720f2a165fabd65b6b97b319ea920661"
+}

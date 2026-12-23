@@ -1,0 +1,40 @@
+{
+  "00": {
+    "commit": "https://github.com/oldpig123/unet-expriment/commit/552e0f254a85d1f4e1126d2bbdb551dca470c696",
+    "file": "dataset.py"
+  },
+  "26": {
+    "commit": "https://github.com/AdolfoHMtz/parkinson-eeg-tgam/commit/2e706e1e7db8b8666f2f127a9c2dff18446c0c02",
+    "file": "src/preprocesamiento/etiquetado.py"
+  },
+  "41": {
+    "commit": "https://github.com/Echopraxic/medirai-xai/commit/ce71703ef10dd939d740e7bdb43fe9e3bb55a275",
+    "file": "splits/make_isic_clinical_split.py",
+    "split": "https://raw.githubusercontent.com/Echopraxic/medirai-xai/ce71703ef10dd939d740e7bdb43fe9e3bb55a275/splits/isic_clinical_v1.csv"
+  },
+  "31": {
+    "commit": "https://github.com/arvidl/BMED365-2027/commit/fdcb61ce9c1897ba3f13218eda43986d36b4a031",
+    "file": "Lab0-ML/notebooks/02-Binary_classification.ipynb"
+  },
+  "13": {
+    "commit": "https://github.com/hannesill/SLICES/commit/7e567ad4cef44dee85eeaefa529b95df697b4c90",
+    "file": "src/slices/data/labels/mortality.py"
+  },
+  "10": {
+    "commit": "https://github.com/sangeethgeorge/oncoai-patient-outcome-navigator/commit/7f0254b7f93fccd0ba845696a5ea011dba9bb6e0",
+    "file": "src/oncoai_prototype/data_loading/02_define_onco_cohort.sql"
+  },
+  "23": {
+    "commit": "https://github.com/hramirezq/melanoma-detection/commit/d4125b039768356c33e2d6ae1f3344fbd90a2ed2",
+    "file": "src/data.py",
+    "split": "https://raw.githubusercontent.com/hramirezq/melanoma-detection/d4125b039768356c33e2d6ae1f3344fbd90a2ed2/data/splits/pad_split.csv"
+  },
+  "40": {
+    "commit": "https://github.com/Rohan0639/skin-cancer-risk-app/commit/9524db4d74d4b2b8c44c6ffd8e13860f5e254f9b",
+    "file": "data/prepare_isic.py"
+  },
+  "30": {
+    "commit": "https://github.com/Rajveer-code/Federated-Diabetes/commit/2a7a1c93bb6e63cc017012afa9912ec3823b91ff",
+    "file": "05_fairness_analysis.py"
+  }
+}
